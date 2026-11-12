@@ -90,7 +90,12 @@ function resolveAvatarUrl(name) {
 }
 
 export function isLikelyFemale(name) {
-  return String(name || '').trim().toLowerCase().endsWith('a');
+  const normalizedName = toKey(name);
+  const firstName = normalizedName.split(/\s+/)[0] || '';
+
+  if (firstName === 'taylor') return true;
+
+  return normalizedName.endsWith('a');
 }
 
 export function attachAvatar(imgElement, name) {
