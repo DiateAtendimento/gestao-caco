@@ -801,6 +801,203 @@ img {
   opacity: 0.65;
 }
 
+.profile-photo-overlay {
+  backdrop-filter: blur(8px);
+  background: rgba(5, 24, 46, 0.58);
+}
+
+.modal.profile-photo-modal {
+  position: relative;
+  width: min(440px, 94vw);
+  overflow: visible;
+  border: 1px solid rgba(124, 185, 221, 0.45);
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(235, 247, 252, 0.98));
+  box-shadow: 0 28px 80px rgba(3, 27, 52, 0.34);
+}
+
+.profile-photo-modal-content {
+  padding: 32px 28px 28px;
+}
+
+.profile-photo-close {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(16, 71, 106, 0.08);
+  color: #315d76;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.profile-photo-close:hover,
+.profile-photo-close:focus-visible {
+  background: rgba(16, 71, 106, 0.16);
+}
+
+.profile-photo-preview-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 18px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #19b9bd, #2386d3);
+  box-shadow: 0 12px 30px rgba(20, 137, 181, 0.28);
+}
+
+.profile-photo-preview-ring img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eaf5fa;
+}
+
+.profile-photo-preview-badge {
+  position: absolute;
+  right: 1px;
+  bottom: 5px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #075f86;
+  color: #fff;
+  font-size: 14px;
+}
+
+.profile-photo-copy {
+  text-align: center;
+}
+
+.profile-photo-eyebrow {
+  color: #118da5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.profile-photo-copy h2 {
+  margin: 5px 0 7px;
+  color: #153b59;
+  font-size: 27px;
+}
+
+.profile-photo-copy p {
+  max-width: 330px;
+  margin: 0 auto;
+  color: #60778a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.profile-photo-modal-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.profile-photo-action {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(63, 135, 174, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #234760;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.profile-photo-action:hover,
+.profile-photo-action:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(25, 146, 182, 0.55);
+  box-shadow: 0 10px 24px rgba(17, 84, 120, 0.12);
+}
+
+.profile-photo-action:disabled {
+  cursor: wait;
+  opacity: 0.58;
+  transform: none;
+}
+
+.profile-photo-action > span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+}
+
+.profile-photo-action strong {
+  font-size: 14px;
+}
+
+.profile-photo-action small {
+  color: #718699;
+  font-size: 12px;
+}
+
+.profile-photo-action-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #dff7f7, #dceeff);
+  color: #087e9f;
+  font-size: 18px;
+}
+
+.profile-photo-action.remove .profile-photo-action-icon {
+  background: #fff0ef;
+  color: #c54f50;
+}
+
+.profile-photo-action.remove:hover,
+.profile-photo-action.remove:focus-visible {
+  border-color: rgba(197, 79, 80, 0.42);
+}
+
+[data-theme='dark'] .modal.profile-photo-modal {
+  border-color: rgba(100, 172, 218, 0.38);
+  background: linear-gradient(155deg, #173b5d, #102d4b);
+}
+
+[data-theme='dark'] .profile-photo-copy h2 {
+  color: #f2f8ff;
+}
+
+[data-theme='dark'] .profile-photo-copy p,
+[data-theme='dark'] .profile-photo-action small {
+  color: #b7c9d9;
+}
+
+[data-theme='dark'] .profile-photo-action {
+  border-color: rgba(126, 177, 213, 0.25);
+  background: rgba(255, 255, 255, 0.07);
+  color: #edf6ff;
+}
+
+[data-theme='dark'] .profile-photo-close {
+  background: rgba(255, 255, 255, 0.09);
+  color: #d9edfa;
+}
+
 .profile-head h3 {
   margin: 10px 0 0;
   font-size: 32px;

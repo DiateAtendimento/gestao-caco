@@ -8,6 +8,7 @@ const router = express.Router();
 router.use(authMiddleware);
 
 const PHOTO_COLUMN = 'Foto';
+const DEFAULT_PHOTO_MARKER = '__default__';
 const MAX_PHOTO_LENGTH = 45000;
 const PHOTO_DATA_URL_PATTERN = /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i;
 
@@ -55,7 +56,8 @@ router.get('/me', async (req, res) => {
 router.put('/me/photo', async (req, res) => {
   try {
     const photo = normalizeText(req.body?.photo);
-    if (photo && (!PHOTO_DATA_URL_PATTERN.test(photo) || photo.length > MAX_PHOTO_LENGTH)) {
+    const isDefaultPhoto = photo === DEFAULT_PHOTO_MARKER;
+    if (photo && !isDefaultPhoto && (!PHOTO_DATA_URL_PATTERN.test(photo) || photo.length > MAX_PHOTO_LENGTH)) {
       return res.status(400).json({
         error: 'Foto inválida. Use uma imagem JPG, PNG ou WebP de até 45 KB após o processamento.'
       });

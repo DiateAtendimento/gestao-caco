@@ -227,6 +227,35 @@
     </section>
   </main>
 
+  <div id="modal-profile-photo" class="modal-overlay profile-photo-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-photo-title">
+    <div class="modal profile-photo-modal">
+      <button id="btn-close-profile-photo" class="profile-photo-close" type="button" aria-label="Fechar">×</button>
+      <div class="profile-photo-modal-content">
+        <div class="profile-photo-preview-ring">
+          <img id="profile-photo-preview" src="./assets/icons/perfil-feminino.svg" alt="Prévia da foto do perfil" />
+          <span class="profile-photo-preview-badge"><i class="bi bi-camera-fill" aria-hidden="true"></i></span>
+        </div>
+        <div class="profile-photo-copy">
+          <span class="profile-photo-eyebrow">Personalize seu perfil</span>
+          <h2 id="profile-photo-title">Foto do perfil</h2>
+          <p>Escolha uma nova imagem ou volte para o avatar padrão do sistema.</p>
+        </div>
+        <div class="profile-photo-modal-actions">
+          <button id="btn-replace-profile-photo" class="profile-photo-action replace" type="button">
+            <span class="profile-photo-action-icon"><i class="bi bi-image-fill" aria-hidden="true"></i></span>
+            <span><strong>Substituir foto</strong><small>JPG, PNG ou WebP</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+          <button id="btn-remove-profile-photo" class="profile-photo-action remove" type="button">
+            <span class="profile-photo-action-icon"><i class="bi bi-person-circle" aria-hidden="true"></i></span>
+            <span><strong>Remover foto</strong><small>Usar o avatar padrão</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-webconf-wizard" class="modal-overlay">
     <div class="modal">
       <header class="modal-header"><span id="webconf-form-title">Registros Webconferência</span>

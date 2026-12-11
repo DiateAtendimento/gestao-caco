@@ -1,7 +1,7 @@
 ﻿import { api, requireAuth, clearSession, initThemeIcon } from './auth.js';
 import { ACTIVITIES, SUBJECT_OPTIONS } from './data.js';
 import { showLoading, showStatus, mountInlineLottie, showAtribuicaoRecebida, showMessageDialog, promptText } from './feedback.js';
-import { attachAvatar, setCustomAvatar } from './avatar.js';
+import { attachAvatar, setCustomAvatar, DEFAULT_AVATAR_MARKER } from './avatar.js';
 
 const user = requireAuth('colaborador');
 if (!user) throw new Error('Sessão inválida');
@@ -99,6 +99,11 @@ let webconfStep = 1;
 let webconfEditIndex = -1;
 const profilePhotoInput = document.getElementById('profile-photo-input');
 const btnChangePhoto = document.getElementById('btn-change-photo');
+const modalProfilePhoto = document.getElementById('modal-profile-photo');
+const profilePhotoPreview = document.getElementById('profile-photo-preview');
+const btnCloseProfilePhoto = document.getElementById('btn-close-profile-photo');
+const btnReplaceProfilePhoto = document.getElementById('btn-replace-profile-photo');
+const btnRemoveProfilePhoto = document.getElementById('btn-remove-profile-photo');
 const MAX_PROFILE_PHOTO_SOURCE_BYTES = 8 * 1024 * 1024;
 const MAX_PROFILE_PHOTO_DATA_URL_LENGTH = 44000;
 const ACTIVITY_LINKS = {
@@ -191,14 +196,59 @@ async function prepareProfilePhoto(file) {
 }
 
 function setupProfilePhoto() {
-  if (!profilePhotoInput || !btnChangePhoto) return;
-  btnChangePhoto.addEventListener('click', () => profilePhotoInput.click());
+  if (!profilePhotoInput || !btnChangePhoto || !modalProfilePhoto) return;
+
+  const syncPhotoPreview = () => {
+    attachAvatar(profilePhotoPreview, state.profile?.nome || user.nome);
+  };
+  const setPhotoActionsDisabled = (disabled) => {
+    btnChangePhoto.disabled = disabled;
+    if (btnReplaceProfilePhoto) btnReplaceProfilePhoto.disabled = disabled;
+    if (btnRemoveProfilePhoto) btnRemoveProfilePhoto.disabled = disabled;
+  };
+
+  btnChangePhoto.addEventListener('click', () => {
+    syncPhotoPreview();
+    openModal(modalProfilePhoto);
+  });
+  btnCloseProfilePhoto?.addEventListener('click', () => closeModal(modalProfilePhoto));
+  btnReplaceProfilePhoto?.addEventListener('click', () => profilePhotoInput.click());
+  modalProfilePhoto.addEventListener('click', (event) => {
+    if (event.target === modalProfilePhoto) closeModal(modalProfilePhoto);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modalProfilePhoto.classList.contains('open')) {
+      closeModal(modalProfilePhoto);
+    }
+  });
+
+  btnRemoveProfilePhoto?.addEventListener('click', async () => {
+    setPhotoActionsDisabled(true);
+    try {
+      await runAction('remover foto do perfil', 'Removendo foto...', 'salvo', 'Foto removida. Avatar padrão ativado', async () => {
+        await api('/api/profile/me/photo', {
+          method: 'PUT',
+          body: JSON.stringify({ photo: DEFAULT_AVATAR_MARKER })
+        });
+        state.profile = { ...state.profile, foto: DEFAULT_AVATAR_MARKER };
+        setCustomAvatar(user.nome, DEFAULT_AVATAR_MARKER);
+        attachAvatar(document.getElementById('me-avatar'), user.nome);
+        syncPhotoPreview();
+        closeModal(modalProfilePhoto);
+      });
+    } catch (_error) {
+      // runAction já apresenta a mensagem ao usuário.
+    } finally {
+      setPhotoActionsDisabled(false);
+    }
+  });
+
   profilePhotoInput.addEventListener('change', async () => {
     const file = profilePhotoInput.files?.[0];
     profilePhotoInput.value = '';
     if (!file) return;
 
-    btnChangePhoto.disabled = true;
+    setPhotoActionsDisabled(true);
     try {
       await runAction('trocar foto do perfil', 'Atualizando foto...', 'salvo', 'Foto do perfil atualizada', async () => {
         const photo = await prepareProfilePhoto(file);
@@ -209,11 +259,13 @@ function setupProfilePhoto() {
         state.profile = { ...state.profile, foto: photo };
         setCustomAvatar(user.nome, photo);
         attachAvatar(document.getElementById('me-avatar'), user.nome);
+        syncPhotoPreview();
+        closeModal(modalProfilePhoto);
       });
     } catch (_error) {
       // runAction já apresenta a mensagem ao usuário.
     } finally {
-      btnChangePhoto.disabled = false;
+      setPhotoActionsDisabled(false);
     }
   });
 }
