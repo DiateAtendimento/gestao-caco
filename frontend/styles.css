@@ -4331,3 +4331,561 @@ textarea {
   }
 }
 
+/* Ajustes responsivos globais */
+.app-shell,
+.app-content,
+.admin-main,
+.me-main,
+.section-shell,
+.section-content,
+.dashboard-team-panel,
+.dashboard-main-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.table-shell,
+.demand-table,
+.config-scroll-shell,
+.dr-table-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow: auto !important;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: #91a7bb #e7edf3;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-shell::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.table-shell::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: #e7edf3;
+}
+
+.table-shell::-webkit-scrollbar-thumb {
+  border: 2px solid #e7edf3;
+  border-radius: 999px;
+  background: #91a7bb;
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+}
+
+.table th,
+.table td {
+  vertical-align: top;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+.table td {
+  overflow-wrap: anywhere;
+}
+
+#demandas-block .table {
+  min-width: 900px;
+}
+
+#demandas-block .table th:nth-child(4),
+#demandas-block .table td:nth-child(4) {
+  width: 36%;
+  min-width: 300px;
+  white-space: normal;
+}
+
+#demandas-block .table th:last-child,
+#demandas-block .table td:last-child {
+  min-width: 330px;
+}
+
+#siga-block .table {
+  min-width: 980px;
+}
+
+#siga-block .table th:nth-child(6),
+#siga-block .table td:nth-child(6) {
+  width: 38%;
+  min-width: 360px;
+  white-space: normal;
+  line-height: 1.45;
+}
+
+#webconf-block .table {
+  min-width: 1180px;
+}
+
+#telefone-block .table {
+  min-width: 1160px;
+}
+
+#modal-demandas-registros .table {
+  min-width: 1240px;
+}
+
+#modal-config .table {
+  min-width: 900px;
+}
+
+#modal-config #tab-historico .table {
+  min-width: 1480px;
+}
+
+#modal-redir .table {
+  min-width: 980px;
+}
+
+#modal-webconf-wizard .table {
+  min-width: 720px;
+}
+
+.form-row,
+.form-row input,
+.form-row select,
+.form-row textarea,
+.search-slot,
+.search-inline-wrap,
+.search-inline-wrap input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+}
+
+.search-toolbar {
+  flex-wrap: wrap;
+}
+
+.search-slot {
+  flex: 1 1 280px;
+}
+
+.admin-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+
+.colab-card,
+.add-colab-card,
+.summary-card,
+.status-chart-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.modal {
+  width: min(1050px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+}
+
+.modal.small,
+.modal.profile-photo-modal {
+  width: min(540px, calc(100vw - 32px));
+}
+
+.modal.flow-modal,
+#modal-webconf-wizard .modal,
+#modal-demandas-registros .modal {
+  max-width: calc(100vw - 32px);
+}
+
+.modal-content,
+.tab-content,
+.flow-step-card,
+.flow-text-block,
+.redir-person-card,
+.telefone-detail-person {
+  min-width: 0;
+}
+
+.flow-step-description,
+.webconf-preview {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  .app-shell {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+
+  .app-sidebar {
+    align-items: stretch;
+    padding: 16px 8px;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 0 14px;
+  }
+
+  .sidebar-brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .sidebar-brand > div,
+  .institutional-nav button span,
+  .sidebar-action-btn span,
+  .sidebar-module-btn span,
+  .theme-switch span,
+  .sidebar-logout span,
+  .sidebar-user-name,
+  .me-side .profile-head h3,
+  .me-side .profile-body,
+  .sidebar-activities {
+    display: none;
+  }
+
+  .institutional-nav button,
+  .sidebar-action-btn,
+  .sidebar-module-btn,
+  .theme-switch.icon-only,
+  .sidebar-logout {
+    justify-content: center;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .institutional-nav i,
+  .sidebar-action-btn i {
+    width: auto;
+    font-size: 19px;
+  }
+
+  .admin-user-mini {
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  .admin-user-mini img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .me-side .profile-head {
+    padding: 4px 0 8px;
+  }
+
+  .me-side .profile-avatar-wrap {
+    width: 58px;
+    height: 58px;
+  }
+
+  .me-side .profile-head img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .me-side .profile-photo-btn {
+    right: -2px;
+    bottom: -2px;
+    width: 25px;
+    height: 25px;
+    font-size: 11px;
+  }
+
+  .redir-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 17px;
+    height: 17px;
+    font-size: 9px;
+  }
+
+  .app-content {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .topbar,
+  .workspace-header {
+    margin-right: -18px;
+    margin-left: -18px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .dashboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-chart-card {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content-section-heading,
+  .workspace-header {
+    align-items: flex-start;
+  }
+
+  .whatsapp-pane {
+    grid-template-columns: 1fr;
+  }
+
+  .whatsapp-icon-box {
+    min-height: 110px;
+  }
+
+  .section-content,
+  #webconf-block .webconf-panel {
+    padding: 12px;
+  }
+
+  .status-chart-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-sidebar {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .sidebar-brand {
+    justify-content: flex-start;
+  }
+
+  .admin-user-mini {
+    order: initial;
+    margin-top: 6px;
+  }
+
+  .admin-shell .sidebar-footer {
+    order: initial;
+  }
+
+  .me-side .profile-card {
+    width: min(360px, 100%);
+    margin: 0 auto;
+  }
+
+  .me-side .profile-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 4px 6px;
+  }
+
+  .me-side .profile-avatar-wrap {
+    width: 68px;
+    height: 68px;
+    margin: 0;
+    flex: 0 0 68px;
+  }
+
+  .me-side .profile-head img {
+    width: 68px;
+    height: 68px;
+  }
+
+  .me-side .profile-head h3 {
+    margin: 0;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .me-side .profile-body {
+    padding: 2px 8px 5px;
+  }
+
+  .me-side .profile-body > div:first-child,
+  .me-side #profile-nome {
+    display: none;
+  }
+
+  .me-side .profile-photo-btn {
+    width: 27px;
+    height: 27px;
+    font-size: 11px;
+  }
+
+  .sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sidebar-footer .theme-switch,
+  .sidebar-footer .sidebar-logout {
+    width: auto;
+    flex: 1 1 0;
+  }
+
+  .institutional-nav,
+  .me-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .institutional-nav button,
+  .sidebar-action-btn,
+  .sidebar-module-btn {
+    min-width: 0;
+  }
+
+  .institutional-nav button span,
+  .sidebar-action-btn span,
+  .sidebar-module-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .workspace-header,
+  .topbar {
+    min-height: auto;
+  }
+
+  .topbar-page-title {
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    padding: 13px 14px;
+  }
+
+  .section-title small {
+    line-height: 1.35;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .tab-row {
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+
+  .tab-row button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .flow-people-grid,
+  .redir-people-row,
+  .telefone-transfer-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .status-donut {
+    width: 170px;
+    height: 170px;
+  }
+
+  .status-donut::after {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    min-height: 92px;
+  }
+
+  .content-section-heading h1,
+  .workspace-header h1 {
+    font-size: 21px;
+  }
+
+  .workspace-header p,
+  .content-section-heading p {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .institutional-nav,
+  .me-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .institutional-nav button,
+  .sidebar-action-btn,
+  .sidebar-module-btn {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .profile-photo-modal-content {
+    padding: 26px 16px 18px;
+  }
+
+  .profile-photo-action {
+    grid-template-columns: 38px 1fr auto;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .profile-photo-action-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .modal-header {
+    min-height: 52px;
+    padding: 11px 48px 11px 14px;
+    font-size: 14px;
+  }
+
+  .modal-content {
+    max-height: calc(100dvh - 70px);
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions > button {
+    width: 100%;
+  }
+
+  .search-slot {
+    flex-basis: 100%;
+  }
+
+  .search-inline-wrap {
+    flex-wrap: wrap;
+  }
+
+  .search-inline-wrap input {
+    flex: 1 1 100%;
+  }
+}
+
