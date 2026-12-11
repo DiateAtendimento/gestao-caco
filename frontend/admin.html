@@ -54,10 +54,30 @@
         <article class="summary-card neutral"><span>Não iniciadas</span><strong id="admin-stat-nao-iniciadas">0</strong><i class="bi bi-hourglass-split"></i></article>
         <article class="summary-card danger"><span>Alertas acima de 48h</span><strong id="admin-stat-alertas">0</strong><i class="bi bi-exclamation-triangle"></i></article>
       </section>
-      <div class="content-section-heading">
-        <div><span class="section-kicker">Equipe</span><h1>Atendentes e colaboradores</h1><p>Acompanhe a distribuição das atividades e a carga de trabalho.</p></div>
+      <div class="dashboard-main-grid">
+        <section class="dashboard-team-panel">
+          <div class="content-section-heading">
+            <div><span class="section-kicker">Equipe</span><h1>Atendentes e colaboradores</h1><p>Acompanhe a distribuição das atividades e a carga de trabalho.</p></div>
+          </div>
+          <section id="cards" class="admin-cards"></section>
+        </section>
+        <aside class="status-chart-card" aria-labelledby="status-chart-title">
+          <div class="status-chart-heading">
+            <span class="section-kicker">Visão consolidada</span>
+            <h2 id="status-chart-title">Demandas por status</h2>
+          </div>
+          <div id="status-donut" class="status-donut" role="img" aria-label="Distribuição das demandas por status">
+            <div class="status-donut-center"><strong id="status-total">0</strong><span>demandas</span></div>
+          </div>
+          <div class="status-legend">
+            <div><span class="status-dot finalizadas"></span><span>Finalizadas</span><strong id="status-finalizadas">0%</strong></div>
+            <div><span class="status-dot andamento"></span><span>Em andamento</span><strong id="status-andamento">0%</strong></div>
+            <div><span class="status-dot nao-iniciadas"></span><span>Não iniciadas</span><strong id="status-nao-iniciadas">0%</strong></div>
+            <div><span class="status-dot paradas"></span><span>Paradas +48h</span><strong id="status-paradas">0%</strong></div>
+          </div>
+          <p class="status-chart-note">Distribuição calculada com os registros atuais, sem duplicar redirecionamentos.</p>
+        </aside>
       </div>
-      <section id="cards" class="admin-cards"></section>
     </section>
   </main>
 

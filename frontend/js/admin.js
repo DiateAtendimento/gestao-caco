@@ -14,6 +14,12 @@ const profileAvatarName = isAdmin ? 'admin' : 'Gestor de fluxo de demandas';
 
 const state = {
   cards: [],
+  statusSummary: {
+    finalizadas: 0,
+    andamento: 0,
+    naoIniciadas: 0,
+    paradas: 0
+  },
   selectedSolicitacoes: [],
   selectedHistorico: [],
   demandasRegistros: [],
@@ -446,6 +452,64 @@ function renderAdminSummary() {
     'admin-stat-alertas': cards.filter((card) => card.staleOver48h).length
   };
 
+  Object.entries(values).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = String(value);
+  });
+  renderStatusChart();
+}
+
+function buildStatusSummary(rows) {
+  const summary = { finalizadas: 0, andamento: 0, naoIniciadas: 0, paradas: 0 };
+  const now = Date.now();
+  const staleLimitMs = 48 * 60 * 60 * 1000;
+
+  (Array.isArray(rows) ? rows : []).forEach((row) => {
+    const status = normalizeText(row.finalizado);
+    const completed = !!parseBrDate(row.finalizado) || status.startsWith('concluído') || status.startsWith('concluido');
+    const registeredAt = parseBrDate(row.dataRegistro);
+    const stale = !completed && registeredAt && (now - registeredAt.getTime()) > staleLimitMs;
+
+    if (stale) summary.paradas += 1;
+    else if (completed) summary.finalizadas += 1;
+    else if (status === 'em andamento') summary.andamento += 1;
+    else summary.naoIniciadas += 1;
+  });
+
+  return summary;
+}
+
+function renderStatusChart() {
+  const summary = state.statusSummary || {};
+  const total = ['finalizadas', 'andamento', 'naoIniciadas', 'paradas']
+    .reduce((sum, key) => sum + Number(summary[key] || 0), 0);
+  const percent = (key) => total ? (Number(summary[key] || 0) / total) * 100 : 0;
+  const finalizadas = percent('finalizadas');
+  const andamento = percent('andamento');
+  const naoIniciadas = percent('naoIniciadas');
+  const paradas = percent('paradas');
+  const donut = document.getElementById('status-donut');
+
+  if (donut) {
+    const endFinalizadas = finalizadas;
+    const endAndamento = endFinalizadas + andamento;
+    const endNaoIniciadas = endAndamento + naoIniciadas;
+    donut.style.background = total
+      ? `conic-gradient(#00883d 0 ${endFinalizadas}%, #245a91 ${endFinalizadas}% ${endAndamento}%, #a6afb8 ${endAndamento}% ${endNaoIniciadas}%, #dc3545 ${endNaoIniciadas}% 100%)`
+      : '#dfe7ef';
+    donut.setAttribute(
+      'aria-label',
+      `${total} demandas: ${Math.round(finalizadas)}% finalizadas, ${Math.round(andamento)}% em andamento, ${Math.round(naoIniciadas)}% não iniciadas e ${Math.round(paradas)}% paradas há mais de 48 horas.`
+    );
+  }
+
+  const values = {
+    'status-total': total,
+    'status-finalizadas': `${Math.round(finalizadas)}%`,
+    'status-andamento': `${Math.round(andamento)}%`,
+    'status-nao-iniciadas': `${Math.round(naoIniciadas)}%`,
+    'status-paradas': `${Math.round(paradas)}%`
+  };
   Object.entries(values).forEach(([id, value]) => {
     const element = document.getElementById(id);
     if (element) element.textContent = String(value);
@@ -897,10 +961,17 @@ async function openConfig(nome) {
 
 async function loadAdminData() {
   const started = performance.now();
-  const dashboard = await api('/api/dashboard/admin');
+  const [dashboard, demandasData] = await Promise.all([
+    api('/api/dashboard/admin'),
+    api('/api/solicitacoes').catch((error) => {
+      console.warn('[Admin] não foi possível atualizar o gráfico de status:', error.message);
+      return { solicitacoes: [] };
+    })
+  ]);
   state.cards = (dashboard.cards || []).sort((a, b) =>
     String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR', { sensitivity: 'base' })
   );
+  state.statusSummary = buildStatusSummary(demandasData.solicitacoes || []);
   state.dashboardUrl = dashboard.dashboardUrl || state.dashboardUrl;
   console.log(`[Admin] cards carregados: ${state.cards.length}, tempo: ${Math.round(performance.now() - started)}ms`);
 }

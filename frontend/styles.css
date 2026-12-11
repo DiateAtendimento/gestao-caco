@@ -3434,6 +3434,116 @@ textarea {
   font-size: 13px;
 }
 
+.dashboard-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: start;
+  gap: 20px;
+}
+
+.dashboard-team-panel {
+  min-width: 0;
+}
+
+.status-chart-card {
+  position: sticky;
+  top: 20px;
+  padding: 20px;
+  border: 1px solid var(--gov-border);
+  border-radius: var(--gov-radius);
+  background: var(--gov-card);
+  box-shadow: var(--gov-shadow);
+}
+
+.status-chart-heading h2 {
+  margin: 4px 0 18px;
+  color: var(--gov-text);
+  font-size: 19px;
+}
+
+.status-donut {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  margin: 4px auto 22px;
+  border-radius: 50%;
+  background: #dfe7ef;
+  box-shadow: inset 0 0 0 1px rgba(16, 40, 73, 0.06);
+  transition: background 260ms ease;
+}
+
+.status-donut::after {
+  content: '';
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--gov-card);
+  box-shadow: 0 0 0 1px rgba(16, 40, 73, 0.05);
+}
+
+.status-donut-center {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+
+.status-donut-center strong {
+  color: var(--gov-text);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.status-donut-center span {
+  color: var(--gov-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.status-legend {
+  display: grid;
+  gap: 11px;
+}
+
+.status-legend > div {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  color: var(--gov-muted);
+  font-size: 12px;
+}
+
+.status-legend strong {
+  color: var(--gov-text);
+  font-size: 12px;
+}
+
+.status-legend .status-dot {
+  width: 10px;
+  height: 10px;
+  display: block;
+  border-radius: 50%;
+}
+
+.status-dot.finalizadas { background: #00883d; }
+.status-dot.andamento { background: #245a91; }
+.status-dot.nao-iniciadas { background: #a6afb8; }
+.status-dot.paradas { background: #dc3545; }
+
+.status-chart-note {
+  margin: 17px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--gov-border);
+  color: var(--gov-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
 /* Administrador */
 .admin-user-mini {
   order: 8;
@@ -4098,6 +4208,14 @@ textarea {
 
   .app-shell {
     grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .dashboard-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-chart-card {
+    position: static;
   }
 }
 
