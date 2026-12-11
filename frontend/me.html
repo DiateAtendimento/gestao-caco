@@ -11,6 +11,10 @@
 <body>
   <main class="app-shell me-shell glass-frame">
     <aside class="app-sidebar me-side">
+      <div class="sidebar-brand compact">
+        <img src="./assets/icons/logo.svg" alt="Gestão CACO" />
+        <div><strong>Gestão CACO</strong><span>CACO</span></div>
+      </div>
       <article class="profile-card">
         <div class="profile-head">
           <div class="profile-avatar-wrap">
@@ -28,6 +32,13 @@
           <div id="profile-ramal"></div>
         </div>
       </article>
+      <nav class="institutional-nav me-navigation" aria-label="Módulos do colaborador">
+        <button class="active" type="button" data-scroll-target="demandas-block"><i class="bi bi-file-earmark-text"></i><span>Minhas demandas</span></button>
+        <button class="hidden" type="button" data-scroll-target="whatsapp-block"><i class="bi bi-whatsapp"></i><span>WhatsApp</span></button>
+        <button class="hidden" type="button" data-scroll-target="siga-block"><i class="bi bi-clipboard2-check"></i><span>Registros SIGA</span></button>
+        <button class="hidden" type="button" data-scroll-target="telefone-block"><i class="bi bi-telephone"></i><span>Telefone</span></button>
+        <button class="hidden" type="button" data-scroll-target="webconf-block"><i class="bi bi-camera-video"></i><span>Webconferência</span></button>
+      </nav>
       <section class="sidebar-modules">
         <button id="btn-open-redir" class="sidebar-module-btn" type="button">
           <img src="./assets/icons/demandas redirecionadas.svg" alt="Demandas redirecionadas" />
@@ -46,10 +57,23 @@
           <i class="bi bi-moon-stars-fill"></i>
           <span>Ativar modo escuro</span>
         </button>
+        <button id="btn-logout" class="me-logout sidebar-logout" type="button" aria-label="Sair">
+          <i class="bi bi-box-arrow-right"></i><span>Sair</span>
+        </button>
       </div>
     </aside>
 
     <section class="app-content me-main">
+      <header class="workspace-header">
+        <div><span class="workspace-breadcrumb">Início <i class="bi bi-chevron-right"></i> Demandas</span><h1>Minhas Demandas</h1><p>Gerenciamento das solicitações e tarefas atribuídas a você.</p></div>
+        <div id="workspace-date" class="workspace-date"></div>
+      </header>
+      <section class="dashboard-summary me-summary" aria-label="Resumo das demandas">
+        <article class="summary-card"><span>Total de demandas</span><strong id="me-stat-total">0</strong><i class="bi bi-inboxes"></i></article>
+        <article class="summary-card blue"><span>Em andamento</span><strong id="me-stat-andamento">0</strong><i class="bi bi-arrow-repeat"></i></article>
+        <article class="summary-card danger"><span>Não iniciadas</span><strong id="me-stat-nao-iniciadas">0</strong><i class="bi bi-hourglass-split"></i></article>
+        <article class="summary-card success"><span>Concluídas</span><strong id="me-stat-concluidas">0</strong><i class="bi bi-check-circle"></i></article>
+      </section>
       <article id="whatsapp-block" class="section-shell hidden">
         <div class="section-title">Registro WhatsApp</div>
         <div class="section-content">
@@ -201,9 +225,14 @@
         </div>
       </article>
 
-      <article class="section-shell">
-        <div class="section-title">Demandas Atribuídas</div>
+      <article id="demandas-block" class="section-shell demandas-primary-section">
+        <div class="section-title"><span>Demandas Atribuídas</span><small>Ações e acompanhamentos disponíveis para o seu perfil</small></div>
         <div class="section-content">
+          <div class="demandas-local-toolbar">
+            <label for="demandas-local-search"><i class="bi bi-search"></i></label>
+            <input id="demandas-local-search" type="search" placeholder="Buscar por ID, área, categoria ou descrição..." autocomplete="off" />
+            <span id="demandas-local-count"></span>
+          </div>
           <div class="table-shell demand-table">
             <table class="table">
               <thead>
@@ -220,10 +249,6 @@
           </div>
         </div>
       </article>
-      <button id="btn-logout" class="me-logout floating" type="button" aria-label="Sair">
-        <i class="bi bi-power"></i>
-        <span>Sair</span>
-      </button>
     </section>
   </main>
 

@@ -356,6 +356,7 @@ async function runAction(actionName, loadingText, successType, successText, fn) 
 
 function renderCards() {
   cardsEl.innerHTML = '';
+  renderAdminSummary();
 
   state.cards.forEach((card) => {
     const acts = enabledActivitiesMap(card);
@@ -434,6 +435,21 @@ function renderCards() {
   if (openNewBtn) {
     openNewBtn.addEventListener('click', () => openModal(modalNovoColab));
   }
+}
+
+function renderAdminSummary() {
+  const cards = Array.isArray(state.cards) ? state.cards : [];
+  const values = {
+    'admin-stat-colaboradores': cards.length,
+    'admin-stat-andamento': cards.reduce((total, card) => total + Number(card.emAndamento || 0), 0),
+    'admin-stat-nao-iniciadas': cards.reduce((total, card) => total + Number(card.naoIniciadas || 0), 0),
+    'admin-stat-alertas': cards.filter((card) => card.staleOver48h).length
+  };
+
+  Object.entries(values).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = String(value);
+  });
 }
 
 function renderAtividades() {

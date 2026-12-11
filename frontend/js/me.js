@@ -37,7 +37,8 @@ const state = {
   redirectReceived: [],
   redirectSent: [],
   redirectContext: null,
-  selectedRedirectTarget: ''
+  selectedRedirectTarget: '',
+  demandSearchTerm: ''
 };
 
 const atividadesEl = document.getElementById('atividades');
@@ -104,6 +105,8 @@ const profilePhotoPreview = document.getElementById('profile-photo-preview');
 const btnCloseProfilePhoto = document.getElementById('btn-close-profile-photo');
 const btnReplaceProfilePhoto = document.getElementById('btn-replace-profile-photo');
 const btnRemoveProfilePhoto = document.getElementById('btn-remove-profile-photo');
+const demandasLocalSearch = document.getElementById('demandas-local-search');
+const demandasLocalCount = document.getElementById('demandas-local-count');
 const MAX_PROFILE_PHOTO_SOURCE_BYTES = 8 * 1024 * 1024;
 const MAX_PROFILE_PHOTO_DATA_URL_LENGTH = 44000;
 const ACTIVITY_LINKS = {
@@ -548,15 +551,32 @@ function renderAtividades() {
 
 function renderDemandas() {
   demandasEl.innerHTML = '';
-  const abertas = state.demandas.filter((d) => !d.concluido);
+  renderDemandSummary();
+  const term = normalizeTextValue(state.demandSearchTerm);
+  const abertas = state.demandas
+    .filter((d) => !d.concluido)
+    .filter((d) => {
+      if (!term) return true;
+      return [d.id, d.area, d.categoria, d.descricao, d.finalizado]
+        .map(normalizeTextValue)
+        .join(' ')
+        .includes(term);
+    });
+
+  if (demandasLocalCount) {
+    demandasLocalCount.textContent = `${abertas.length} demanda${abertas.length === 1 ? '' : 's'}`;
+  }
 
   if (!abertas.length) {
+    const emptyMessage = term
+      ? 'Nenhuma demanda corresponde à busca informada.'
+      : 'Nenhuma demanda atribuída para você.';
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td colspan="5">
         <div class="empty-state-table">
           <div id="lottie-sem-atribuicao"></div>
-          <p>Nenhuma demanda atribuída para você.</p>
+          <p>${emptyMessage}</p>
         </div>
       </td>
     `;
@@ -648,6 +668,53 @@ function renderDemandas() {
       void openDemandFlowModal(btn.dataset.flow, Number(btn.dataset.rowIndex || 0) || null);
     });
   });
+}
+
+function renderDemandSummary() {
+  const demandas = Array.isArray(state.demandas) ? state.demandas : [];
+  const values = {
+    'me-stat-total': demandas.length,
+    'me-stat-andamento': demandas.filter((item) => normalizeTextValue(item.finalizado) === 'em andamento').length,
+    'me-stat-nao-iniciadas': demandas.filter((item) => !item.concluido && !normalizeTextValue(item.finalizado)).length,
+    'me-stat-concluidas': demandas.filter((item) => item.concluido).length
+  };
+
+  Object.entries(values).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = String(value);
+  });
+}
+
+function setupWorkspaceNavigation() {
+  const dateElement = document.getElementById('workspace-date');
+  if (dateElement) {
+    dateElement.textContent = new Intl.DateTimeFormat('pt-BR', {
+      dateStyle: 'short',
+      timeStyle: 'short'
+    }).format(new Date());
+  }
+
+  document.querySelectorAll('.me-navigation [data-scroll-target]').forEach((button) => {
+    const target = document.getElementById(button.dataset.scrollTarget || '');
+    if (!target || target.classList.contains('hidden')) {
+      button.classList.add('hidden');
+      return;
+    }
+    button.classList.remove('hidden');
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.me-navigation [data-scroll-target]').forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  if (demandasLocalSearch && !demandasLocalSearch.dataset.bound) {
+    demandasLocalSearch.dataset.bound = 'true';
+    demandasLocalSearch.addEventListener('input', () => {
+      state.demandSearchTerm = demandasLocalSearch.value || '';
+      renderDemandas();
+    });
+  }
 }
 
 function renderRegistrosSiga() {
@@ -2223,6 +2290,7 @@ async function refreshSilently() {
       setupTelefoneModule();
       setupRedirectModules();
       setupProfilePhoto();
+      setupWorkspaceNavigation();
       connectRealtimeStream();
     });
 

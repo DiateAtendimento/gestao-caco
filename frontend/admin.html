@@ -11,12 +11,19 @@
 <body>
   <main class="app-shell admin-shell glass-frame">
     <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <img src="./assets/icons/logo.svg" alt="Gestão CACO" />
+        <div><strong>Gestão CACO</strong><span>Coordenação de Atendimento Colaborativo</span></div>
+      </div>
+      <nav class="institutional-nav" aria-label="Navegação principal">
+        <button class="active" type="button"><i class="bi bi-grid-1x2-fill"></i><span>Visão geral</span></button>
+      </nav>
       <section class="admin-user-mini">
         <img id="admin-avatar" src="./img/admin.png?v=20260226" alt="Perfil" />
         <div id="sidebar-user-name" class="sidebar-user-name">Administrador</div>
       </section>
       <button id="btn-open-demandas-registros" class="sidebar-action-btn" type="button">
-        <img src="./assets/icons/historico-pesquisa.svg" alt="Demandas e Registros" />
+        <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
         <span>Demandas e Registros</span>
       </button>
       <div class="sidebar-footer">
@@ -24,14 +31,16 @@
           <i class="bi bi-moon-stars-fill"></i>
           <span>Ativar modo escuro</span>
         </button>
+        <button id="btn-logout" class="me-logout sidebar-logout" type="button" aria-label="Sair">
+          <i class="bi bi-box-arrow-right"></i><span>Sair</span>
+        </button>
       </div>
     </aside>
 
     <section class="app-content admin-main">
       <header class="topbar">
-        <div class="topbar-brand">
-          <img src="./assets/icons/logo.svg" alt="Gestão" />
-          <p>Coordenação de Atendimento Colaborativo - CACO</p>
+        <div class="topbar-page-title">
+          <span>Gestão CACO</span><i class="bi bi-chevron-right"></i><strong>Visão geral</strong>
         </div>
         <nav class="admin-menu">
           <button id="btn-dashboard" type="button"><img src="./assets/icons/dashboard.svg" alt="Dashboard" />Dashboard</button>
@@ -39,11 +48,16 @@
       </header>
 
       <p id="msg" class="msg-area"></p>
+      <section class="dashboard-summary" aria-label="Indicadores gerais">
+        <article class="summary-card"><span>Total de colaboradores</span><strong id="admin-stat-colaboradores">0</strong><i class="bi bi-people"></i></article>
+        <article class="summary-card blue"><span>Em andamento</span><strong id="admin-stat-andamento">0</strong><i class="bi bi-arrow-repeat"></i></article>
+        <article class="summary-card neutral"><span>Não iniciadas</span><strong id="admin-stat-nao-iniciadas">0</strong><i class="bi bi-hourglass-split"></i></article>
+        <article class="summary-card danger"><span>Alertas acima de 48h</span><strong id="admin-stat-alertas">0</strong><i class="bi bi-exclamation-triangle"></i></article>
+      </section>
+      <div class="content-section-heading">
+        <div><span class="section-kicker">Equipe</span><h1>Atendentes e colaboradores</h1><p>Acompanhe a distribuição das atividades e a carga de trabalho.</p></div>
+      </div>
       <section id="cards" class="admin-cards"></section>
-      <button id="btn-logout" class="me-logout floating" type="button" aria-label="Sair">
-        <i class="bi bi-power"></i>
-        <span>Sair</span>
-      </button>
     </section>
   </main>
 
@@ -122,10 +136,15 @@
       </header>
       <div class="modal-content">
         <form id="form-solicitacao" autocomplete="off">
+          <label class="field-label" for="sol-id">Identificador</label>
           <div class="form-row"><input id="sol-id" readonly /></div>
+          <label class="field-label" for="sol-area">Área</label>
           <div class="form-row"><select id="sol-area" autocomplete="off"></select></div>
+          <label class="field-label" for="sol-categoria">Categoria</label>
           <div class="form-row"><select id="sol-categoria" required autocomplete="off"></select></div>
+          <label class="field-label" for="sol-meta">Meta</label>
           <div class="form-row"><select id="sol-meta" autocomplete="off"></select></div>
+          <label class="field-label" for="sol-descricao">Descrição</label>
           <div class="form-row"><textarea id="sol-descricao" placeholder="Descrição" required autocomplete="off"></textarea></div>
           <div class="form-actions">
             <button class="btn-main" type="submit">Salvar</button>
@@ -142,14 +161,18 @@
       </header>
       <div class="modal-content">
         <form id="form-novo-colab" autocomplete="off">
+          <label class="field-label" for="colab-nome">Nome</label>
           <div class="form-row"><input id="colab-nome" placeholder="Nome" required autocomplete="off" /></div>
+          <label class="field-label" for="colab-ramal">Ramal</label>
           <div class="form-row"><input id="colab-ramal" placeholder="Ramal" required autocomplete="off" /></div>
+          <label class="field-label" for="colab-role">Perfil de acesso</label>
           <div class="form-row">
             <select id="colab-role" autocomplete="off">
               <option value="colaborador">Colaborador</option>
               <option value="gestor_fluxo_demandas">Gestor de fluxo de demandas</option>
             </select>
           </div>
+          <label class="field-label" for="colab-genero">Gênero do avatar padrão</label>
           <div class="form-row">
             <select id="colab-genero" autocomplete="off">
               <option value="masculino">Masculino</option>
