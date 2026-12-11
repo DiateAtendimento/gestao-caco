@@ -1,7 +1,7 @@
 ﻿import { api, requireAuth, clearSession, initThemeIcon } from './auth.js';
 import { ACTIVITIES, SUBJECT_OPTIONS } from './data.js';
 import { showLoading, showStatus, mountInlineLottie, showAtribuicaoRecebida, showMessageDialog, promptText } from './feedback.js';
-import { attachAvatar } from './avatar.js';
+import { attachAvatar, setCustomAvatar } from './avatar.js';
 
 const user = requireAuth('colaborador');
 if (!user) throw new Error('Sessão inválida');
@@ -97,6 +97,10 @@ let realtimeConnected = false;
 let realtimeRefreshTimer = null;
 let webconfStep = 1;
 let webconfEditIndex = -1;
+const profilePhotoInput = document.getElementById('profile-photo-input');
+const btnChangePhoto = document.getElementById('btn-change-photo');
+const MAX_PROFILE_PHOTO_SOURCE_BYTES = 8 * 1024 * 1024;
+const MAX_PROFILE_PHOTO_DATA_URL_LENGTH = 44000;
 const ACTIVITY_LINKS = {
   Webconferencia: 'https://outlook.office.com/bookings/calendar',
   Registrosiga: 'https://siga-rpps.sistema.gov.br/dashboard-mps/solicitacao/lista',
@@ -142,6 +146,76 @@ function isEnabled(value) {
 
 function normalizeTextValue(value) {
   return String(value || '').trim().toLowerCase();
+}
+
+function loadImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Não foi possível ler a imagem.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('O arquivo selecionado não é uma imagem válida.'));
+      img.onload = () => resolve(img);
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function prepareProfilePhoto(file) {
+  if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    throw new Error('Escolha uma imagem JPG, PNG ou WebP.');
+  }
+  if (file.size > MAX_PROFILE_PHOTO_SOURCE_BYTES) {
+    throw new Error('A imagem original deve ter no máximo 8 MB.');
+  }
+
+  const img = await loadImageFile(file);
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Não foi possível processar a imagem.');
+
+  const cropSize = Math.min(img.naturalWidth, img.naturalHeight);
+  const sourceX = (img.naturalWidth - cropSize) / 2;
+  const sourceY = (img.naturalHeight - cropSize) / 2;
+  context.drawImage(img, sourceX, sourceY, cropSize, cropSize, 0, 0, size, size);
+
+  for (const quality of [0.82, 0.7, 0.58, 0.46, 0.34]) {
+    const dataUrl = canvas.toDataURL('image/jpeg', quality);
+    if (dataUrl.length <= MAX_PROFILE_PHOTO_DATA_URL_LENGTH) return dataUrl;
+  }
+  throw new Error('Não foi possível reduzir a foto para o tamanho permitido.');
+}
+
+function setupProfilePhoto() {
+  if (!profilePhotoInput || !btnChangePhoto) return;
+  btnChangePhoto.addEventListener('click', () => profilePhotoInput.click());
+  profilePhotoInput.addEventListener('change', async () => {
+    const file = profilePhotoInput.files?.[0];
+    profilePhotoInput.value = '';
+    if (!file) return;
+
+    btnChangePhoto.disabled = true;
+    try {
+      await runAction('trocar foto do perfil', 'Atualizando foto...', 'salvo', 'Foto do perfil atualizada', async () => {
+        const photo = await prepareProfilePhoto(file);
+        await api('/api/profile/me/photo', {
+          method: 'PUT',
+          body: JSON.stringify({ photo })
+        });
+        state.profile = { ...state.profile, foto: photo };
+        setCustomAvatar(user.nome, photo);
+        attachAvatar(document.getElementById('me-avatar'), user.nome);
+      });
+    } catch (_error) {
+      // runAction já apresenta a mensagem ao usuário.
+    } finally {
+      btnChangePhoto.disabled = false;
+    }
+  });
 }
 
 function truncateText(value, size = 90) {
@@ -1756,6 +1830,7 @@ async function loadData() {
   });
 
   state.profile = profile;
+  setCustomAvatar(profile.nome, profile.foto);
   state.demandas = sortByRecent(demandas.demandas || [], 'dataRegistro');
   state.sigaRegistros = sortByRecent(siga?.registros || [], 'dataRegistro');
   state.webconfRegistros = sortByRecent(webconf?.registros || [], 'data');
@@ -2095,6 +2170,7 @@ async function refreshSilently() {
       setupWebconfWizard();
       setupTelefoneModule();
       setupRedirectModules();
+      setupProfilePhoto();
       connectRealtimeStream();
     });
 

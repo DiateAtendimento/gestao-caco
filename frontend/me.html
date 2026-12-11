@@ -13,7 +13,13 @@
     <aside class="app-sidebar me-side">
       <article class="profile-card">
         <div class="profile-head">
-          <img id="me-avatar" src="./assets/icons/perfil-feminino.svg" alt="Perfil" />
+          <div class="profile-avatar-wrap">
+            <img id="me-avatar" src="./assets/icons/perfil-feminino.svg" alt="Foto do perfil" />
+            <button id="btn-change-photo" class="profile-photo-btn" type="button" title="Trocar foto" aria-label="Trocar foto do perfil">
+              <i class="bi bi-camera-fill" aria-hidden="true"></i>
+            </button>
+            <input id="profile-photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+          </div>
           <h3 id="welcome">Colaborador</h3>
         </div>
         <div class="profile-body">

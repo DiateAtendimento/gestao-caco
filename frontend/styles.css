@@ -767,6 +767,40 @@ img {
   border: 2px solid rgba(255, 255, 255, 0.5);
 }
 
+.profile-avatar-wrap {
+  position: relative;
+  width: 98px;
+  height: 98px;
+  margin: 0 auto;
+}
+
+.profile-photo-btn {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #075f86;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.profile-photo-btn:hover,
+.profile-photo-btn:focus-visible {
+  background: #064b6a;
+  transform: scale(1.06);
+}
+
+.profile-photo-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .profile-head h3 {
   margin: 10px 0 0;
   font-size: 32px;

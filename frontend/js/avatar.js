@@ -74,6 +74,7 @@ function buildAvatarNameMap() {
 }
 
 const AVATAR_NAME_MAP = buildAvatarNameMap();
+const CUSTOM_AVATAR_MAP = new Map();
 AVATAR_NAME_MAP.set('gestor', 'gestor-fluxo-demandas.svg');
 AVATAR_NAME_MAP.set('gestor de fluxo de demandas', 'gestor-fluxo-demandas.svg');
 AVATAR_NAME_MAP.set('gestordefluxodedemandas', 'gestor-fluxo-demandas.svg');
@@ -98,6 +99,18 @@ export function isLikelyFemale(name) {
   return normalizedName.endsWith('a');
 }
 
+export function setCustomAvatar(name, source) {
+  const key = toKey(name);
+  if (!key) return;
+
+  const value = String(source || '').trim();
+  if (/^data:image\/(?:jpeg|png|webp);base64,/i.test(value)) {
+    CUSTOM_AVATAR_MAP.set(key, value);
+  } else {
+    CUSTOM_AVATAR_MAP.delete(key);
+  }
+}
+
 export function attachAvatar(imgElement, name) {
   if (!imgElement) return;
 
@@ -105,7 +118,7 @@ export function attachAvatar(imgElement, name) {
     ? new URL('perfil-feminino.svg', ICONS_BASE_URL).href
     : new URL('perfil-masculino.svg', ICONS_BASE_URL).href;
 
-  const resolved = resolveAvatarUrl(name);
+  const resolved = CUSTOM_AVATAR_MAP.get(toKey(name)) || resolveAvatarUrl(name);
 
   imgElement.onerror = () => {
     imgElement.onerror = null;
